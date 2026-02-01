@@ -7,14 +7,6 @@ services:
     volumes:
       - ollama:/root/.ollama
     gpus: all
-    # Add this section for GPU support
-    # deploy:
-    #   resources:
-    #     reservations:
-    #       devices:
-    #         - driver: nvidia
-    #           count: all
-    #           capabilities: [gpu]
     restart: unless-stopped
 
   open-webui:
@@ -36,7 +28,23 @@ volumes:
   open-webui:
 
 
-# docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama2 ollama/ollama
+# start stack
+# docker compose up
+
+# Enter container
+# docker exec -it ollama /bin/bash
+
+# Download models (2b -> 1.7gb, 14b -> 9.7gb)
 # ollama pull gemma:2b
-# docker exec -it ollama2 /bin/bash
 # ollama pull qwen2.5-coder:14b
+
+# navigate to the webui at http://localhost:8080/
+
+# chat over cli from within the container (verbose mode with token/sec metrics)
+# ollama run qwen2.5-coder:14b --verbose
+
+# Ollama appears to load a model into memory on API request - you don't have to manually "ollama run" to use the webui
+
+# When a model is loaded, check whether it's in CPU, GPU, or split
+# ollama ps
+
